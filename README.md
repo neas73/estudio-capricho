@@ -15,19 +15,22 @@ npx serve .
 ```
 
 Luego abrí `http://localhost:8000` en el navegador.
-Las fuentes (Raleway y Playfair Display) se cargan desde Google Fonts, por lo que se necesita conexión a internet.
+Las fuentes (Raleway y Playfair Display) están incluidas en `assets/fonts/`, así que la web no depende de servicios externos para mostrarse igual.
 
 ## Estructura
 
 | Ruta | Contenido |
 | --- | --- |
 | `index.html` | Marcado semántico de toda la página, sin estilos ni scripts inline. |
+| `css/fonts.css` | Declaración de las tipografías alojadas en `assets/fonts/`. |
 | `css/base.css` | Variables (colores, tipografías, espaciado, radios), reset y utilidades compartidas (botones, etiquetas, marcador azul). |
 | `css/header.css` | Menú flotante: logo, navegación e indicador de sección activa. |
 | `css/hero.css` | Portada: título, botones, ilustración y franja de servicios. |
 | `css/pilares.css` | Sección de los pilares. |
 | `css/trabajos.css` | Portfolio: filtros (chips y lista desplegable en celular), carrusel y tarjetas de proyectos. |
 | `css/lightbox.css` | Ventana emergente con la imagen ampliada de cada trabajo. |
+| `css/testimonios.css` | Testimonios de clientes con avatares ilustrados (en celular se deslizan en horizontal). |
+| `css/faq.css` | Preguntas frecuentes: acordeón con `<details>`, sin JavaScript. |
 | `css/nosotros.css` | Presentación de las creadoras, principios y fotos. |
 | `css/contacto.css` | Áreas, botón de WhatsApp y datos de contacto. |
 | `css/footer.css` | Pie de página. |
@@ -41,7 +44,7 @@ Las fuentes (Raleway y Playfair Display) se cargan desde Google Fonts, por lo qu
 | `googlede3e6abc9d643b8d.html` | Archivo de verificación de Google Search Console. No borrar: si se elimina, Google pierde la verificación. |
 | `robots.txt`, `sitemap.xml` | Indicaciones para buscadores (Google). Contienen la dirección de la web. |
 | `site.webmanifest` | Nombre e íconos para cuando alguien guarda la web en su celular. |
-| `favicon.ico` | Ícono de la pestaña del navegador (blanco, sin fondo). Los PNG equivalentes están en `assets/img/favicon-*.png`. |
+| `favicon.ico` | Ícono de la pestaña del navegador (círculo marrón con "Cp." en blanco). Los PNG equivalentes están en `assets/img/favicon-*.png`. |
 
 ## Cómo editar
 
@@ -51,7 +54,10 @@ Las fuentes (Raleway y Playfair Display) se cargan desde Google Fonts, por lo qu
 - **Fotos del equipo:** reemplazá `assets/img/equipo-agustina.jpg` y `equipo-estefania.jpg` (mantené el nombre y el formato JPG). Formato recomendado: vertical 3:4 (por ejemplo 900 × 1200 px).
 - **Textos provisorios:** están entre corchetes en `index.html` (nombres y descripciones de los proyectos).
 - **Nuevo proyecto en el portfolio:** duplicar un `<article class="work-card">` y asignar un `data-category` existente.
-- **Ícono de la pestaña:** `favicon.ico` y `assets/img/favicon-32.png`, `favicon-192.png` y `favicon-512.png` (letras "Cp." en blanco, sin fondo). Para cambiarlo, reemplazá esos archivos manteniendo el nombre.
+- **Agenda abierta:** el aviso está en la sección de contacto (`<p class="agenda-status">`). Cuando se completen los lugares, cambiá el texto "Quedan pocos lugares" por "Escribinos para la lista de espera", "Agenda abierta" por "Agenda completa" y agregá la clase `is-full` al párrafo (apaga el punto parpadeante). Mantenelo siempre real.
+- **Preguntas frecuentes:** cada pregunta es un bloque `<details class="faq-item" name="faq">` en `index.html`. Para agregar una, duplicá uno completo y cambiá el texto de `<summary>` y de `<div class="faq-answer">`.
+- **Testimonios:** cada uno es un `<li class="testimonio">` (texto, nombre y servicio). Para sumar otro, duplicá el `<li>`; el avatar se elige con la clase `av-1`, `av-2` o `av-3` (colores y peinados en `css/testimonios.css`). Pedir permiso a cada cliente antes de publicar su opinión.
+- **Ícono de la pestaña:** `favicon.ico` y `assets/img/favicon-32.png`, `favicon-192.png` y `favicon-512.png` (letras "Cp." en blanco sobre círculo marrón). Para cambiarlo, reemplazá esos archivos manteniendo el nombre.
 
 ## Metadata (SEO y vista previa al compartir)
 

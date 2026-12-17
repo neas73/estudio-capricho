@@ -29,6 +29,7 @@
   <!-- Ícono de la pestaña y de la pantalla de inicio -->
   <link rel="icon" href="favicon.ico" sizes="48x48 32x32 16x16">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="assets/img/favicon-48.png">
   <link rel="icon" type="image/png" sizes="192x192" href="assets/img/favicon-192.png">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
@@ -77,16 +78,21 @@
   }
   </script>
 
-  <!-- Fuentes -->
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700&amp;family=Playfair+Display:ital,wght@1,400;1,500&amp;display=swap">
+  <!-- Fuentes propias: se precargan las que se usan al abrir la página -->
+  <link rel="preload" href="assets/fonts/raleway-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/raleway-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/playfair-display-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
 
   <!-- Estilos: base primero, luego las secciones en el orden del documento -->
+  <link rel="stylesheet" href="css/fonts.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/header.css">
   <link rel="stylesheet" href="css/hero.css">
   <link rel="stylesheet" href="css/pilares.css">
   <link rel="stylesheet" href="css/trabajos.css">
+  <link rel="stylesheet" href="css/testimonios.css">
   <link rel="stylesheet" href="css/nosotros.css">
+  <link rel="stylesheet" href="css/faq.css">
   <link rel="stylesheet" href="css/contacto.css">
   <link rel="stylesheet" href="css/footer.css">
   <link rel="stylesheet" href="css/lightbox.css">
@@ -237,7 +243,7 @@
         </div>
 
         <div class="carousel">
-          <div class="carousel-track" id="trabajos-track" tabindex="0" role="region" aria-roledescription="carrusel" aria-label="Trabajos recientes">
+          <div class="carousel-track" id="trabajos-track" tabindex="0" role="region" aria-roledescription="carrusel" aria-label="Carrusel de trabajos">
             <article class="work-card" data-category="Branding">
               <button class="work-media" type="button" aria-label="Ver imagen ampliada del proyecto">
                 <img class="work-img" src="assets/img/proyecto-1.jpg" alt="Luna y mar, marca de trajes de baño: identidad y fotografías de producto" width="1200" height="900" loading="lazy" draggable="false">
@@ -311,6 +317,69 @@
       </div>
     </section>
 
+    <!-- Testimonios -->
+    <section class="testimonios" id="testimonios" aria-labelledby="testimonios-title">
+      <div class="container testimonios-inner">
+        <div class="testimonios-head">
+          <p class="eyebrow eyebrow-strong">Clientes</p>
+          <h2 class="section-title title-balance" id="testimonios-title">Lo dicen quienes ya <span class="accent-italic highlight">trabajaron con nosotras</span>.</h2>
+        </div>
+        <ul class="testimonios-list" tabindex="0" aria-label="Testimonios de clientes">
+            <li class="testimonio">
+              <blockquote class="testimonio-quote"><p>Empecé de cero, con una idea muy clara de lo que quería, y lo captaron desde el primer día. Después de 3 años, sigo amando mi marca.</p></blockquote>
+              <div class="testimonio-author">
+                <svg class="testimonio-avatar av-1" viewBox="0 0 64 64" width="56" height="56" aria-hidden="true" focusable="false">
+                  <rect class="av-bg" width="64" height="64"></rect>
+                  <path class="av-hair" d="M20 28C17 8 47 8 44 28c1 8 5 13 3 23-9 3-21 3-30 0-2-10 2-15 3-23z"></path>
+                  <path class="av-body" d="M5 66c0-15 13-20 27-20s27 5 27 20z"></path>
+                  <rect class="av-neck" x="27.5" y="34" width="9" height="15" rx="4"></rect>
+                  <ellipse class="av-face" cx="32" cy="27.5" rx="10" ry="11.5"></ellipse>
+                  <path class="av-hair" d="M21.5 27C19 14 41 9 43 23c-6-3-15-2-21.5 4z"></path>
+                </svg>
+                <div>
+                  <span class="testimonio-name">Mariela</span>
+                  <span class="testimonio-role">Branding</span>
+                </div>
+              </div>
+            </li>
+            <li class="testimonio">
+              <blockquote class="testimonio-quote"><p>Necesitaba una estrategia para mi contenido porque no estaba llegando a la gente. Las chicas armaron todo de forma profesional y ordenada, y me ayudaron muchísimo a retomar el ritmo.</p></blockquote>
+              <div class="testimonio-author">
+                <svg class="testimonio-avatar av-2" viewBox="0 0 64 64" width="56" height="56" aria-hidden="true" focusable="false">
+                  <rect class="av-bg" width="64" height="64"></rect>
+                  <circle class="av-hair" cx="32" cy="12.5" r="6.5"></circle>
+                  <path class="av-body" d="M5 66c0-15 13-20 27-20s27 5 27 20z"></path>
+                  <rect class="av-neck" x="27.5" y="34" width="9" height="15" rx="4"></rect>
+                  <ellipse class="av-face" cx="32" cy="27.5" rx="10" ry="11.5"></ellipse>
+                  <path class="av-hair" d="M21.5 27C20 13 44 13 42.5 27 40 20 36 17.5 32 17.5S24 20 21.5 27z"></path>
+                </svg>
+                <div>
+                  <span class="testimonio-name">Agustina</span>
+                  <span class="testimonio-role">Redes sociales</span>
+                </div>
+              </div>
+            </li>
+            <li class="testimonio">
+              <blockquote class="testimonio-quote"><p>Son súper organizadas y contemplativas. Tuvieron en cuenta muchos factores de nuestra marca y los requerimientos del emprendimiento para lograr los resultados que buscábamos.</p></blockquote>
+              <div class="testimonio-author">
+                <svg class="testimonio-avatar av-3" viewBox="0 0 64 64" width="56" height="56" aria-hidden="true" focusable="false">
+                  <rect class="av-bg" width="64" height="64"></rect>
+                  <path class="av-hair" d="M20 30C17 9 47 9 44 30c1 4 2 8 0 11-8 2-16 2-24 0-2-3-1-7 0-11z"></path>
+                  <path class="av-body" d="M5 66c0-15 13-20 27-20s27 5 27 20z"></path>
+                  <rect class="av-neck" x="27.5" y="34" width="9" height="15" rx="4"></rect>
+                  <ellipse class="av-face" cx="32" cy="27.5" rx="10" ry="11.5"></ellipse>
+                  <path class="av-hair" d="M21.5 26C21 14 40 10 43 23c-5-3-14-3-21.5 3z"></path>
+                </svg>
+                <div>
+                  <span class="testimonio-name">Florencia</span>
+                  <span class="testimonio-role">Merchandising textil</span>
+                </div>
+              </div>
+            </li>
+        </ul>
+      </div>
+    </section>
+
     <!-- Nosotros -->
     <section class="nosotros" id="nosotros" aria-labelledby="nosotros-title">
       <div class="container nosotros-inner">
@@ -341,7 +410,7 @@
           <div class="team-grid">
             <figure class="team-member">
               <div class="team-portrait">
-                <img class="team-photo" src="assets/img/equipo-agustina.png" alt="Agustina Andrada" width="900" height="1200" loading="lazy" draggable="false">
+                <img class="team-photo" src="assets/img/equipo-agustina.jpg" alt="Agustina Andrada" width="900" height="1200" loading="lazy" draggable="false">
               </div>
               <figcaption class="team-caption">
                 <span class="team-name">Agustina Andrada</span>
@@ -360,6 +429,86 @@
       </div>
     </section>
 
+    <!-- Preguntas frecuentes -->
+    <section class="faq" id="preguntas" aria-labelledby="faq-title">
+      <div class="container faq-inner">
+        <div class="faq-grid">
+          <div class="faq-intro">
+            <p class="eyebrow eyebrow-strong">Preguntas frecuentes</p>
+            <h2 class="section-title title-balance" id="faq-title">Todo claro <span class="accent-italic highlight">antes de empezar</span>.</h2>
+            <p class="faq-lead">Respondemos lo que más nos preguntan para que decidas con tranquilidad.</p>
+            <a class="faq-more" href="#contacto">¿Otra consulta? Escribinos</a>
+          </div>
+          <div class="faq-list">
+            <details class="faq-item" name="faq">
+              <summary>¿Qué servicios ofrecen?<span class="faq-icon" aria-hidden="true"></span></summary>
+              <div class="faq-answer">
+                <p>Diseñamos todo lo que tu marca necesita para comunicarse, desde la estrategia hasta la pieza final:</p>
+                <ul class="faq-tags">
+                  <li>Branding</li><li>Packaging</li><li>Papelería y tarjetas personales</li><li>Invitaciones y tarjetas de 15</li><li>Redes sociales</li><li>Sitio web y UX/UI</li><li>Presentaciones</li><li>Eventos</li><li>Merchandising textil</li>
+                </ul>
+                <p>Si lo que buscás no figura en la lista, consultanos.</p>
+              </div>
+            </details>
+            <details class="faq-item" name="faq">
+              <summary>¿Tengo que contratar todos los servicios?<span class="faq-icon" aria-hidden="true"></span></summary>
+              <div class="faq-answer">
+                <p>No. Armamos un presupuesto completo para que veas hacia dónde encaminar tu proyecto y lograr los mejores resultados. Sabemos que muchas veces no es posible elegirlo todo; por eso también brindamos el servicio puntual donde más apoyo necesites.</p>
+              </div>
+            </details>
+            <details class="faq-item" name="faq">
+              <summary>¿Cómo es el proceso de trabajo?<span class="faq-icon" aria-hidden="true"></span></summary>
+              <div class="faq-answer">
+                <ol class="faq-steps">
+                  <li>Charla virtual para conocer tu proyecto y envío de la propuesta.</li>
+                  <li>Si la aceptás, sesión de preguntas para armar el brief.</li>
+                  <li>Comenzamos el proyecto.</li>
+                  <li>Entrega.</li>
+                </ol>
+              </div>
+            </details>
+            <details class="faq-item" name="faq">
+              <summary>¿Cuánto tarda un proyecto?<span class="faq-icon" aria-hidden="true"></span></summary>
+              <div class="faq-answer">
+                <p>Depende del servicio y del alcance. Antes de empezar te informamos un plazo estimado por escrito.</p>
+              </div>
+            </details>
+            <details class="faq-item" name="faq">
+              <summary>¿Cuántas revisiones incluye?<span class="faq-icon" aria-hidden="true"></span></summary>
+              <div class="faq-answer">
+                <p>Cada propuesta incluye 2 rondas de revisiones. En cada una vamos ajustando y validando el diseño con vos.</p>
+              </div>
+            </details>
+            <details class="faq-item" name="faq">
+              <summary>¿Cómo se paga?<span class="faq-icon" aria-hidden="true"></span></summary>
+              <div class="faq-answer">
+                <p>El pago se realiza por transferencia, en dos partes: 50&nbsp;% al comenzar, para iniciar el diseño, y 50&nbsp;% al finalizar.</p>
+              </div>
+            </details>
+            <details class="faq-item" name="faq">
+              <summary>¿Qué pasa si no me convence la propuesta?<span class="faq-icon" aria-hidden="true"></span></summary>
+              <div class="faq-answer">
+                <p>Con las 2 rondas de revisiones vamos ajustando y validando el diseño. Si ninguna de las propuestas te convence, cerramos el proyecto en ese punto: el 50&nbsp;% inicial corresponde a nuestro trabajo realizado.</p>
+                <p>Si te gustó, terminamos el proyecto y abonás el 50&nbsp;% restante al finalizar.</p>
+              </div>
+            </details>
+            <details class="faq-item" name="faq">
+              <summary>¿Qué necesito para empezar?<span class="faq-icon" aria-hidden="true"></span></summary>
+              <div class="faq-answer">
+                <p>Tiempo, para contarnos qué querés lograr y cómo funciona tu negocio. También es fundamental todo el material que ya tengas (logo, fotos, referencias).</p>
+              </div>
+            </details>
+            <details class="faq-item" name="faq">
+              <summary>¿Trabajan con clientes de otras ciudades?<span class="faq-icon" aria-hidden="true"></span></summary>
+              <div class="faq-answer">
+                <p>Sí. Todo el proceso se puede realizar a distancia.</p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Contacto -->
     <section class="contacto" id="contacto" aria-labelledby="contacto-title">
       <div class="container contacto-inner">
@@ -368,6 +517,8 @@
             <p class="eyebrow eyebrow-on-dark">Contacto</p>
             <h2 class="contacto-title" id="contacto-title">Contanos tu idea. Nosotras le ponemos <span class="accent-italic">capricho</span>.</h2>
             <p class="contacto-text"><span class="only-desktop">¿Dónde sentís que hoy podés mejorar? Escribinos por WhatsApp. Te respondemos con una propuesta a tu medida.</span><span class="only-mobile">¿Dónde sentís que hoy podés mejorar? Escribinos por WhatsApp. Te respondemos con una propuesta a tu medida.</span></p>
+            <!-- Estado de la agenda: para cambiarlo, ver README ("Agenda abierta") -->
+            <p class="agenda-status"><span class="agenda-dot" aria-hidden="true"></span><strong>Agenda abierta</strong><span class="agenda-sep" aria-hidden="true">·</span><span>Quedan pocos lugares</span></p>
           </div>
 
           <div class="contacto-panel">
@@ -382,7 +533,7 @@
                 <button class="chip chip-need" type="button" data-need="UX/UI" aria-pressed="false">UX/UI</button>
                 <button class="chip chip-need" type="button" data-need="Otro" aria-pressed="false">Otro</button>
               </div>
-              <p class="contacto-needs-note"><span class="accent-italic">Es solo una guía: en Capricho buscamos trabajar la comunicación de forma integral.</span></p>
+              <p class="contacto-needs-note"><span class="accent-italic">Pensamos tu marca como un todo: sea cual sea el área que elijas, la trabajamos con mirada integral.</span></p>
             </div>
 
             <div class="contacto-cta">

@@ -130,3 +130,8 @@
     font-size: 16px;
   }
 }
+
+/* Línea divisoria con los testimonios, que van justo antes */
+.nosotros {
+  border-top: 1px solid var(--color-line);
+}

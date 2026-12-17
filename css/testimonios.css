@@ -1,0 +1,146 @@
+/* ==========================================================================
+   testimonios.css — opiniones de clientes con avatares ilustrados
+   En celular las tarjetas se deslizan en horizontal (sin JavaScript).
+   ========================================================================== */
+
+.testimonios-inner {
+  padding-top: var(--section-pad-y);
+  padding-bottom: var(--section-pad-y);
+}
+
+.testimonios-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-20);
+  max-width: 760px;
+  margin-bottom: clamp(32px, 5vw, 56px);
+}
+
+.testimonios-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-24);
+}
+
+.testimonio {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-24);
+  padding: clamp(24px, 2.4vw, 36px);
+  background: var(--color-white);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+@media (hover: hover) {
+  .testimonio:hover {
+    transform: translateY(-4px);
+    border-color: var(--color-accent);
+  }
+}
+
+.testimonio-quote {
+  position: relative;
+  margin: 0;
+  padding-top: 34px;
+  color: var(--color-text-soft);
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.testimonio-quote::before {
+  content: '\201C';
+  position: absolute;
+  top: -6px;
+  left: -2px;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 64px;
+  line-height: 1;
+  color: var(--color-accent);
+}
+
+.testimonio-quote p::after {
+  content: '\201D';
+  margin-left: 2px;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 44px;
+  line-height: 0;
+  vertical-align: -0.34em;
+  color: var(--color-accent);
+}
+
+.testimonio-author {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-top: var(--space-20);
+  border-top: 1px solid var(--color-line);
+}
+
+.testimonio-avatar {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-round);
+  overflow: hidden;
+}
+
+.testimonio-avatar .av-bg { fill: var(--av-bg); }
+.testimonio-avatar .av-hair { fill: var(--av-hair); }
+.testimonio-avatar .av-body { fill: var(--av-body); }
+.testimonio-avatar .av-face { fill: var(--av-face); }
+.testimonio-avatar .av-neck { fill: var(--av-neck); }
+
+.av-1 { --av-neck: #e0d4ca; --av-bg: #84adc9; --av-hair: #42261b; --av-body: #f6f3f0; --av-face: #f6f3f0; }
+.av-2 { --av-neck: #e0d4ca; --av-bg: #e6eef4; --av-hair: #42261b; --av-body: #84adc9; --av-face: #f6f3f0; }
+.av-3 { --av-neck: #e0d4ca; --av-bg: #42261b; --av-hair: #84adc9; --av-body: #f6f3f0; --av-face: #f6f3f0; }
+
+.testimonio-name {
+  display: block;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1.3;
+}
+
+.testimonio-role {
+  display: block;
+  margin-top: 2px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-text-muted);
+}
+
+@media (max-width: 900px) {
+  /* Tarjetas deslizables: la siguiente asoma para indicar que hay más */
+  .testimonios-list {
+    display: flex;
+    gap: var(--space-md);
+    margin-left: calc(-1 * var(--gutter));
+    margin-right: calc(-1 * var(--gutter));
+    padding: 4px var(--gutter) 8px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-left: var(--gutter);
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .testimonios-list::-webkit-scrollbar {
+    display: none;
+  }
+
+  .testimonio {
+    flex: 0 0 min(84%, 380px);
+    scroll-snap-align: start;
+  }
+}
+
+.testimonios-list:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+  border-radius: var(--radius-md);
+}
